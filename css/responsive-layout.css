@@ -1,0 +1,150 @@
+/* Final responsive layer: keeps the latest layout rules deterministic. */
+:root { --header-height: 76px; }
+
+html, body { max-width: 100%; overflow-x: clip; }
+img, iframe { max-width: 100%; }
+
+.site-header { min-height: var(--header-height); }
+.hero {
+  min-height: clamp(720px, 100svh, 920px);
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 390px);
+  column-gap: clamp(32px, 6vw, 96px);
+  padding-top: calc(var(--header-height) + clamp(44px, 5vw, 72px));
+  padding-bottom: clamp(56px, 6vw, 88px);
+}
+.hero-copy { min-width: 0; max-width: 590px; }
+.hero-visual {
+  position: relative;
+  top: auto;
+  right: auto;
+  justify-self: end;
+  width: min(100%, 390px);
+  min-width: 0;
+}
+.hero-visual .hero-art {
+  position: relative;
+  top: auto;
+  right: auto;
+  width: min(100%, 340px);
+  height: auto;
+  aspect-ratio: 2 / 3;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.hero-visual .hero-art img { width: 100%; height: 100%; object-fit: cover; }
+.hero-visual .hero-tagline { max-width: 390px; }
+.subpage { padding-top: var(--header-height); }
+
+/* Navigation items share one alignment box, including the Universo dropdown. */
+.site-header nav,
+.site-header nav > a,
+.site-header .nav-dropdown,
+.site-header .nav-dropdown > .nav-universe {
+  display: flex;
+  align-items: center;
+}
+.site-header nav > a,
+.site-header .nav-dropdown > .nav-universe { min-height: 32px; }
+
+/* Section 07 needs a comfortable reading inset apart from the page gutter. */
+.featured-quotes {
+  padding-right: clamp(26px, 4vw, 56px) !important;
+  padding-left: clamp(26px, 4vw, 56px) !important;
+}
+
+/* Keep trope chips compact and sized by their content, rather than by a grid cell. */
+.structured-facts .trope-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.structured-facts .trope-list span {
+  display: inline-flex;
+  flex: 0 1 auto;
+  min-height: 0;
+  padding: 5px 8px;
+  font-size: .65rem;
+  line-height: 1.25;
+}
+
+/* More vertical room keeps the pawns in the closing artwork fully visible. */
+.pawns-transition {
+  height: clamp(480px, 52vw, 900px);
+  margin: -12px 0 -48px;
+  background-position: center 56%;
+}
+
+@media (min-width: 769px) and (max-width: 1100px) {
+  :root { --header-height: 68px; }
+  .site-header { padding-right: 3vw; padding-left: 3vw; }
+  .site-header .brand-logo { width: 46px; height: 46px; }
+  .site-header nav { gap: clamp(12px, 1.8vw, 22px); }
+  .site-header nav a, .header-buy { font-size: .62rem; letter-spacing: .08em; }
+  .header-buy { padding: 7px 10px; }
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(260px, 320px); column-gap: 32px; }
+  .hero h1 { font-size: clamp(3rem, 6vw, 4.5rem); }
+  .hero-visual { width: 320px; }
+  .hero-visual .hero-art { width: 285px; }
+  .hero-copy .lead { font-size: .98rem; }
+}
+
+@media (max-width: 768px) {
+  :root { --header-height: 64px; }
+  .site-header { min-height: var(--header-height); padding: 10px 16px; }
+  .site-header .brand-logo { width: 40px; height: 40px; }
+  .site-header .brand em small { font-size: .5rem; }
+  .site-header .brand em strong { font-size: .84rem; }
+  .mobile-menu { top: var(--header-height); max-height: calc(100svh - var(--header-height)); }
+  .site-header nav > a,
+  .site-header .nav-dropdown > .nav-universe { min-height: auto; }
+
+  .hero {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    min-height: 0;
+    padding: calc(var(--header-height) + 26px) 16px 52px !important;
+    text-align: center;
+  }
+  .hero-copy, .hero-visual { display: contents !important; }
+  .hero-copy > .kicker { order: 1; margin: 0 auto 12px !important; }
+  .hero-copy > h1 { order: 2; width: 100%; max-width: 340px; margin: 0 auto 18px !important; }
+  .hero-visual > .hero-art {
+    order: 3;
+    display: block;
+    position: relative !important;
+    width: min(68vw, 254px) !important;
+    height: auto !important;
+    aspect-ratio: 2 / 3 !important;
+    margin: 4px auto 20px !important;
+    overflow: hidden !important;
+  }
+  .hero-visual > .hero-art img { display: block; width: 100%; height: 100% !important; object-fit: cover; }
+  .hero-visual > .hero-tagline { order: 4; width: 100%; max-width: 330px; margin: 0 auto 18px !important; }
+  .hero-copy > .lead { order: 5; width: 100%; max-width: 335px; margin: 0 auto 22px !important; }
+  .hero-copy > .hero-actions { order: 6; width: min(100%, 335px); margin: 0 auto 16px !important; }
+  .hero-copy > .hero-review { order: 7; width: min(100%, 335px); margin: 0 auto !important; }
+  .scroll-note { display: none !important; }
+
+  .section { width: min(calc(100% - 32px), var(--content-width)); }
+  .subpage { padding-top: var(--header-height) !important; }
+  .subpage-hero, .subpage-hero.compact { width: min(calc(100% - 32px), var(--content-width)); min-height: 360px; }
+  .sample-page { padding-top: var(--header-height) !important; }
+  .sample-hero { width: min(calc(100% - 32px), 780px); }
+  .sample-book, .sample-cta { width: min(calc(100% - 32px), 820px); }
+  .book-trailer-grid, .romance-section .romance-lower, .author-grid { grid-template-columns: 1fr !important; }
+  .book-trailer-video { justify-self: center; }
+  .author-bio { grid-template-columns: 88px minmax(0, 1fr); gap: 16px; }
+  .author-avatar { width: 88px; height: 88px; flex-basis: 88px; }
+  .featured-quotes { padding-right: 24px !important; padding-left: 24px !important; }
+  .structured-facts .trope-list { gap: 5px; }
+  .structured-facts .trope-list span { padding: 4px 7px; font-size: .62rem; }
+  .pawns-transition { height: clamp(300px, 72vw, 440px); margin: 0; background-position: center 55%; }
+}
+
+@media (max-width: 375px) {
+  .site-header .brand em { max-width: calc(100vw - 118px); overflow: hidden; }
+  .hero-copy > h1 { font-size: clamp(2rem, 10.5vw, 2.65rem) !important; }
+  .hero-visual > .hero-art { width: min(72vw, 228px) !important; }
+  .author-bio { grid-template-columns: 1fr; }
+}
