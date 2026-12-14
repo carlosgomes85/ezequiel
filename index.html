@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Ezequiel e o Mundo de Ossos Vivos, romance distópico de C. E. Gomes.">
-  <meta name="theme-color" content="#140d0a">
+  <meta name="theme-color" content="#0f0907">
   <meta name="color-scheme" content="dark">
   <meta name="author" content="C. E. Gomes">
   <meta property="og:type" content="book">
@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&amp;display=swap"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:ital,opsz,wght@0,9..144,600..800;1,9..144,600..700&amp;family=Lora:ital,wght@0,400..700;1,400..600&amp;display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="css/styles.css">
@@ -55,20 +55,23 @@
       <a href="#livro">O livro</a>
       <a href="#book-trailer">Trailer</a>
       <a href="universo.html">Universo</a>
-      <a href="#citacoes">Citações</a>
       <a href="#avaliacoes">Avaliações</a>
       <a href="#autor">Autor</a>
+      <a href="amostra.html">Ler amostra</a>
     </nav>
     <a class="header-buy" href="https://a.co/d/0dIUBMt1" target="_blank" rel="noopener noreferrer">
       Comprar <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
     </a>
   </header>
 
-  <a class="mobile-floating-buy" href="https://a.co/d/0dIUBMt1" target="_blank" rel="noopener noreferrer">
-    <i class="bi bi-amazon" aria-hidden="true"></i>
-    Acessar o livro na Amazon
-    <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
-  </a>
+  <div class="mobile-floating-bar" aria-label="Ações rápidas do livro">
+    <a class="mobile-floating-sample" href="amostra.html">
+      <i class="bi bi-book" aria-hidden="true"></i> Ler grátis
+    </a>
+    <a class="mobile-floating-amazon" href="https://a.co/d/0dIUBMt1" target="_blank" rel="noopener noreferrer">
+      <i class="bi bi-amazon" aria-hidden="true"></i> Amazon <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+    </a>
+  </div>
 
   <main id="inicio" tabindex="-1">
     <section class="hero">
@@ -93,8 +96,7 @@
         </div>
         <blockquote class="hero-review">
           <p>“Tantos detalhes, peculiaridades, referências e nítidas emoções foi, com toda absoluta certeza, inspiração
-            de
-            Deus.”</p>
+            de Deus.”</p>
           <cite><a
               href="https://www.amazon.com.br/portal/customer-reviews/srp/-/R375LMNGBGB6US/ref=cm_cr_arp_d_rvw_ttl?ie=UTF8"
               target="_blank" rel="noopener noreferrer">Bruna Ferreira · Amazon</a></cite>
@@ -102,10 +104,12 @@
       </div>
 
       <div class="hero-visual">
-        <div class="hero-art">
-          <div class="sun-glow" aria-hidden="true"></div>
-          <img src="img/capa-ezequiel.jpg" alt="Capa do livro Ezequiel e o Mundo de Ossos Vivos" width="768"
-            height="1152" fetchpriority="high">
+        <div class="hero-book-wrap">
+          <div class="hero-art">
+            <div class="sun-glow" aria-hidden="true"></div>
+            <img src="img/capa-ezequiel.jpg" alt="Capa do livro Ezequiel e o Mundo de Ossos Vivos" width="768"
+              height="1152" fetchpriority="high">
+          </div>
         </div>
         <p class="hero-tagline">Uma história de zumbis que, em vez de horror, vai te encher de esperança.</p>
       </div>
@@ -146,6 +150,9 @@
           <p>Para salvá-la, o jovem médico precisa fugir do regime opressor de Babiorne, atravessar o cerrado e voltar a
             Yerushalam em busca da cura. A pesquisa deixada por seu pai pode ser a última chance de recuperar Noemi, e
             talvez toda a humanidade.</p>
+          <a class="text-link" href="amostra.html">
+            Começar a ler os 2 primeiros capítulos <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </a>
         </div>
 
         <aside class="book-facts structured-facts" aria-label="Ficha do livro">
@@ -216,7 +223,6 @@
           </blockquote>
         </div>
       </div>
-      <div class="valley-transition" aria-hidden="true"></div>
     </section>
 
     <section class="romance-section section" id="romance">
@@ -257,54 +263,32 @@
             apocalipse e uma horda de ossos-vivos de patins.</p>
         </div>
         <div class="adventure-grid">
-          <figure class="adventure-card" tabindex="0" role="button" aria-label="Ampliar cena: Rodeio no apocalipse">
+          <figure class="adventure-card" tabindex="0" role="button" aria-label="Ampliar ilustração 1">
             <img src="img/rodeio.jpg" loading="lazy" decoding="async"
               alt="Ezequiel montado em um touro durante um rodeio">
-            <figcaption class="adventure-caption">
-              <span>Cena 01</span>
-              <h3>Rodeio no apocalipse</h3>
-            </figcaption>
           </figure>
-          <figure class="adventure-card" tabindex="0" role="button" aria-label="Ampliar cena: Espantalhos do cerrado">
+          <figure class="adventure-card" tabindex="0" role="button" aria-label="Ampliar ilustração 2">
             <img src="img/espantalho.jpg" loading="lazy" decoding="async"
               alt="Espantalho de ossos-vivos em uma plantação">
-            <figcaption class="adventure-caption">
-              <span>Cena 02</span>
-              <h3>Espantalhos do cerrado</h3>
-            </figcaption>
           </figure>
-          <figure class="adventure-card" tabindex="0" role="button" aria-label="Ampliar cena: Natal em ruínas">
+          <figure class="adventure-card" tabindex="0" role="button" aria-label="Ampliar ilustração 3">
             <img src="img/papainoel.jpg" loading="lazy" decoding="async"
               alt="Papai Noel pós-apocalíptico conduzindo uma carroça">
-            <figcaption class="adventure-caption">
-              <span>Cena 03</span>
-              <h3>Natal em ruínas</h3>
-            </figcaption>
           </figure>
-          <figure class="adventure-card" tabindex="0" role="button" aria-label="Ampliar cena: Horda sobre patins">
+          <figure class="adventure-card" tabindex="0" role="button" aria-label="Ampliar ilustração 4">
             <img src="img/patins.jpg" loading="lazy" decoding="async"
               alt="Horda de ossos-vivos usando patins em uma cidade destruída">
-            <figcaption class="adventure-caption">
-              <span>Cena 04</span>
-              <h3>Horda sobre patins</h3>
-            </figcaption>
           </figure>
-          <figure class="adventure-card" tabindex="0" role="button" aria-label="Ampliar cena: Ecos do passado">
+          <figure class="adventure-card" tabindex="0" role="button" aria-label="Ampliar ilustração 5">
             <img src="img/modelos.jpg" loading="lazy" decoding="async" alt="Duas modelos ossos-vivos em meio às ruínas">
-            <figcaption class="adventure-caption">
-              <span>Cena 05</span>
-              <h3>Ecos do passado</h3>
-            </figcaption>
           </figure>
-          <figure class="adventure-card" tabindex="0" role="button" aria-label="Ampliar cena: O berrante de Nabur">
+          <figure class="adventure-card" tabindex="0" role="button" aria-label="Ampliar ilustração 6">
             <img src="img/berrante.jpg" loading="lazy" decoding="async"
               alt="Coronel Nabur tocando um berrante e atraindo uma horda de zumbis na cidade">
-            <figcaption class="adventure-caption">
-              <span>Cena 06</span>
-              <h3>O berrante de Nabur</h3>
-            </figcaption>
           </figure>
         </div>
+        <p class="carousel-hint"><i class="bi bi-arrows-expand" aria-hidden="true"></i> Arraste para ver as cenas · toque
+          para ampliar</p>
       </section>
     </div>
 
@@ -329,16 +313,15 @@
         <div class="section-tag">06 <span>Leitores</span></div>
         <div class="reviews-heading">
           <h2>O que os leitores<br><i>estão dizendo.</i></h2>
-          <span class="rating"><small>Avaliações na Amazon</small></span>
+          <span class="rating"><span aria-label="5 estrelas">★★★★★</span><small>Avaliações na Amazon</small></span>
         </div>
         <div class="review-grid">
           <blockquote>
             <div aria-label="5 de 5 estrelas">★★★★★</div>
             <p>“Ficção cristã com um mundo apocalíptico e junto com isso o ensinamento de manter a fé e profetizar
-              coisas
-              boas. A gente se diverte com a leitura e aprende tanto. Amei como o autor faz esse combo diferencial em
-              seu livro. Fugindo totalmente das premissas repetitivas que vemos por aí. A cada página vi o
-              amadurecimento de Ezequiel e me impressionei muito. Adquiri esse livro no evento Encha seu Kindle e foi
+              coisas boas. A gente se diverte com a leitura e aprende tanto. Amei como o autor faz esse combo
+              diferencial em seu livro. Fugindo totalmente das premissas repetitivas que vemos por aí. A cada página vi
+              o amadurecimento de Ezequiel e me impressionei muito. Adquiri esse livro no evento Encha seu Kindle e foi
               realmente um prazer. Que esse livro chegue a mais e mais leitores e que assim como eu sejam tocados pelos
               ensinamentos que tiramos da leitura.”</p>
             <cite><a
@@ -364,8 +347,8 @@
           <blockquote>
             <div aria-label="5 de 5 estrelas">★★★★★</div>
             <p>“O autor consegue trazer a história de Ezequiel e o Vale de Ossos Secos para uma perspectiva
-              completamente
-              diferente, misturando a narrativa bíblica com uma ficção envolvente em um mundo tomado por zumbis.”</p>
+              completamente diferente, misturando a narrativa bíblica com uma ficção envolvente em um mundo tomado por
+              zumbis.”</p>
             <cite><a
                 href="https://www.amazon.com.br/portal/customer-reviews/srp/-/REN2RZKV3GG52/ref=cm_cr_arp_d_rvw_ttl?ie=UTF8"
                 target="_blank" rel="noopener noreferrer">Miguel Sauaia</a></cite>
@@ -379,6 +362,8 @@
                 target="_blank" rel="noopener noreferrer">Karen</a></cite>
           </blockquote>
         </div>
+        <p class="carousel-hint"><i class="bi bi-arrow-left-right" aria-hidden="true"></i> Deslize para ler mais
+          avaliações</p>
         <div class="reviews-actions">
           <a class="reviews-more-link" href="https://www.amazon.com.br/portal/customer-reviews/B0GTSL6Y2M/"
             target="_blank" rel="noopener noreferrer">
@@ -440,22 +425,22 @@
       </div>
     </section>
 
-    <section class="closing section">
-      <div>
-        <p class="kicker">Uma história para quem gosta de</p>
-        <h2>mundos quebrados<br><i>e corações vivos.</i></h2>
-      </div>
-      <div class="closing-actions">
-        <a class="button button-primary" href="amostra.html">
-          <i class="bi bi-book" aria-hidden="true"></i> Ler capítulos grátis
-        </a>
-        <a class="button button-outline" href="https://a.co/d/0dIUBMt1" target="_blank" rel="noopener noreferrer">
-          Conhecer o livro <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
-        </a>
-      </div>
-    </section>
-
-    <div class="pawns-transition" aria-hidden="true"></div>
+    <div class="closing-banner">
+      <section class="closing section">
+        <div>
+          <p class="kicker">Uma história para quem gosta de</p>
+          <h2>mundos quebrados<br><i>e corações vivos.</i></h2>
+        </div>
+        <div class="closing-actions">
+          <a class="button button-primary" href="amostra.html">
+            <i class="bi bi-book" aria-hidden="true"></i> Ler capítulos grátis
+          </a>
+          <a class="button button-outline" href="https://a.co/d/0dIUBMt1" target="_blank" rel="noopener noreferrer">
+            Conhecer o livro <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer>
@@ -466,13 +451,21 @@
   </footer>
 
   <div class="art-lightbox" id="art-lightbox" hidden role="dialog" aria-modal="true"
-    aria-labelledby="art-lightbox-caption">
+    aria-label="Visualização da ilustração">
     <div class="art-lightbox-dialog">
       <button class="art-lightbox-close" type="button" aria-label="Fechar visualização">
         <i class="bi bi-x-lg" aria-hidden="true"></i>
       </button>
       <img alt="">
-      <p class="art-lightbox-caption" id="art-lightbox-caption"></p>
+      <div class="art-lightbox-controls">
+        <button class="art-lightbox-nav art-lightbox-prev" type="button" aria-label="Cena anterior">
+          <i class="bi bi-chevron-left" aria-hidden="true"></i>
+        </button>
+        <span class="art-lightbox-counter" aria-live="polite">1 / 6</span>
+        <button class="art-lightbox-nav art-lightbox-next" type="button" aria-label="Próxima cena">
+          <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </button>
+      </div>
     </div>
   </div>
 

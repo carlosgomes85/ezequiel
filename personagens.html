@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#140d0a">
+  <meta name="theme-color" content="#0f0907">
   <meta name="color-scheme" content="dark">
   <meta name="description" content="Conheça os personagens de Ezequiel e o Mundo de Ossos Vivos.">
   <meta name="author" content="C. E. Gomes">
@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&amp;display=swap"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:ital,opsz,wght@0,9..144,600..800;1,9..144,600..700&amp;family=Lora:ital,wght@0,400..700;1,400..600&amp;display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="css/styles.css">
@@ -43,19 +43,35 @@
     </a>
   </header>
 
-  <a class="mobile-floating-buy" href="https://a.co/d/0dIUBMt1" target="_blank" rel="noopener noreferrer">
-    <i class="bi bi-amazon" aria-hidden="true"></i> Encontrar o livro na Amazon <i class="bi bi-arrow-up-right"
-      aria-hidden="true"></i>
-  </a>
+  <div class="mobile-floating-bar" aria-label="Ações rápidas do livro">
+    <a class="mobile-floating-sample" href="amostra.html">
+      <i class="bi bi-book" aria-hidden="true"></i> Ler grátis
+    </a>
+    <a class="mobile-floating-amazon" href="https://a.co/d/0dIUBMt1" target="_blank" rel="noopener noreferrer">
+      <i class="bi bi-amazon" aria-hidden="true"></i> Amazon <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+    </a>
+  </div>
 
   <main id="conteudo" class="subpage characters-page" tabindex="-1">
     <section class="subpage-hero compact">
+      <nav class="breadcrumb" aria-label="Caminho de navegação">
+        <a href="index.html">Início</a> <span aria-hidden="true">/</span> <a href="universo.html">Universo</a>
+        <span aria-hidden="true">/</span> <span>Personagens</span>
+      </nav>
       <p class="kicker">Universo · Personagens</p>
       <h1>Laços que<br><i>resistem ao fim.</i></h1>
       <p>Em um mundo dominado pelo medo, algumas pessoas se tornam abrigo, família — ou ameaça.</p>
+      <nav class="character-jump-nav" aria-label="Atalhos de personagens">
+        <a href="#protagonistas">Protagonistas</a>
+        <a href="#familia">Laços de família</a>
+        <a href="#poder">O poder</a>
+        <a href="#servas">Servas-silentes</a>
+        <a href="#profetas">Três Profetas</a>
+        <a href="#outros">Outros</a>
+      </nav>
     </section>
 
-    <section class="couple-section section">
+    <section class="couple-section section" id="protagonistas">
       <div class="section-tag">01 <span>Protagonistas</span></div>
       <div class="couple-grid">
         <article class="main-character">
@@ -81,7 +97,7 @@
       </div>
     </section>
 
-    <section class="secondary-section section">
+    <section class="secondary-section section" id="familia">
       <div class="section-tag">02 <span>Laços de família</span></div>
       <div class="secondary-grid">
         <article>
@@ -107,7 +123,7 @@
       </div>
     </section>
 
-    <section class="villain-section section">
+    <section class="villain-section section" id="poder">
       <div class="section-tag">03 <span>O poder</span></div>
       <article class="villain-card">
         <img class="character-portrait" src="img/nabur.jpg" loading="lazy" decoding="async"
@@ -128,7 +144,7 @@
       </blockquote>
     </section>
 
-    <section class="servas-section section">
+    <section class="servas-section section" id="servas">
       <div class="section-tag">04 <span>As servas-silentes</span></div>
       <article class="servas-card">
         <img class="character-portrait" src="img/servas_silentes.jpg" loading="lazy" decoding="async"
@@ -185,11 +201,11 @@
       </div>
     </section>
 
-    <section class="others-section section">
+    <section class="others-section section" id="outros">
       <div class="section-tag">06 <span>Outros personagens</span></div>
       <div class="others-grid">
         <article>
-          <img class="character-portrait character-portrait--landscape" src="img/buzi_rosalina.jpg" loading="lazy"
+          <img class="character-portrait character-portrait--portrait" src="img/buzi_rosalina.jpg" loading="lazy"
             decoding="async" alt="Dr. Buzi e Dra. Rosalina">
           <div class="character-copy">
             <h3>Dr. Buzi e Dra. Rosalina</h3>
@@ -199,7 +215,7 @@
           </div>
         </article>
         <article>
-          <img class="character-portrait character-portrait--landscape" src="img/Jaconias.jpg" loading="lazy"
+          <img class="character-portrait character-portrait--portrait" src="img/Jaconias.jpg" loading="lazy"
             decoding="async" alt="Jaconias">
           <div class="character-copy">
             <h3>Jaconias</h3>
@@ -207,7 +223,7 @@
           </div>
         </article>
         <article>
-          <img class="character-portrait character-portrait--landscape" src="img/merodaque.jpg" loading="lazy"
+          <img class="character-portrait character-portrait--portrait" src="img/merodaque.jpg" loading="lazy"
             decoding="async" alt="Merodaque">
           <div class="character-copy">
             <h3>Merodaque</h3>
@@ -215,7 +231,7 @@
           </div>
         </article>
         <article>
-          <img class="character-portrait character-portrait--landscape" src="img/zaradan.jpg" loading="lazy"
+          <img class="character-portrait character-portrait--portrait" src="img/zaradan.jpg" loading="lazy"
             decoding="async" alt="Zaradan">
           <div class="character-copy">
             <h3>Zaradan</h3>

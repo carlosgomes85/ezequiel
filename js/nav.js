@@ -177,23 +177,23 @@
     updateScrollState();
     window.addEventListener('scroll', updateScrollState, { passive: true });
 
-    /* Sticky mobile buy pill */
-    var floatingBuy = document.querySelector('.mobile-floating-buy');
+    /* Sticky mobile action bar */
+    var floatingBar = document.querySelector('.mobile-floating-bar, .mobile-floating-buy');
     var opening = document.querySelector('.hero, .subpage-hero, .sample-hero');
-    var endSection = document.querySelector('.closing, .sample-cta, footer');
+    var endSection = document.querySelector('.closing-banner, .closing, .sample-cta, footer');
 
-    if (floatingBuy && opening && 'IntersectionObserver' in window) {
+    if (floatingBar && opening && 'IntersectionObserver' in window) {
       var openingVisible = true;
       var endVisible = false;
 
-      function syncFloatingBuy() {
-        floatingBuy.classList.toggle('is-visible', !openingVisible && !endVisible);
+      function syncFloatingBar() {
+        floatingBar.classList.toggle('is-visible', !openingVisible && !endVisible);
       }
 
       var buyObserver = new IntersectionObserver(
         function (entries) {
           openingVisible = entries[0].isIntersecting;
-          syncFloatingBuy();
+          syncFloatingBar();
         },
         { threshold: 0.05 }
       );
@@ -203,7 +203,7 @@
         var endObserver = new IntersectionObserver(
           function (entries) {
             endVisible = entries[0].isIntersecting;
-            syncFloatingBuy();
+            syncFloatingBar();
           },
           { threshold: 0.1 }
         );
@@ -255,22 +255,35 @@
       revealVisibleNow();
     }
 
-    /* Illustration Lightbox */
+    /* Illustration Lightbox with Prev / Next & Touch Swipe */
     var lightbox = document.getElementById('art-lightbox');
-    if (lightbox) {
-      var lbImg = lightbox.querySelector('img');
-      var lbCaption = lightbox.querySelector('.art-lightbox-caption');
-      var lbClose = lightbox.querySelector('.art-lightbox-close');
-      var lastTrigger = null;
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.adventure-card'));
+    var activeIndex = 0;
 
-      function openLightbox(card) {
+    if (lightbox && cards.length) {
+      var lbImg = lightbox.querySelector('img');
+      var lbCounter = lightbox.querySelector('.art-lightbox-counter');
+      var lbClose = lightbox.querySelector('.art-lightbox-close');
+      var lbPrev = lightbox.querySelector('.art-lightbox-prev');
+      var lbNext = lightbox.querySelector('.art-lightbox-next');
+      var lastTrigger = null;
+      var touchStartX = 0;
+
+      function renderSlide(index) {
+        activeIndex = (index + cards.length) % cards.length;
+        var card = cards[activeIndex];
         var img = card.querySelector('img');
-        var title = card.querySelector('h3');
         if (!img) return;
-        lastTrigger = card;
         lbImg.src = img.currentSrc || img.src;
         lbImg.alt = img.alt;
-        lbCaption.textContent = title ? title.textContent + ' — ' + img.alt : img.alt;
+        if (lbCounter) {
+          lbCounter.textContent = activeIndex + 1 + ' / ' + cards.length;
+        }
+      }
+
+      function openLightbox(card) {
+        lastTrigger = card;
+        renderSlide(cards.indexOf(card));
         lightbox.hidden = false;
         document.body.classList.add('lightbox-open');
         lbClose.focus();
@@ -284,7 +297,7 @@
         if (lastTrigger) lastTrigger.focus();
       }
 
-      document.querySelectorAll('.adventure-card').forEach(function (card) {
+      cards.forEach(function (card) {
         card.addEventListener('click', function () {
           openLightbox(card);
         });
@@ -296,24 +309,67 @@
         });
       });
 
+      if (lbPrev) {
+        lbPrev.addEventListener('click', function () {
+          renderSlide(activeIndex - 1);
+        });
+      }
+
+      if (lbNext) {
+        lbNext.addEventListener('click', function () {
+          renderSlide(activeIndex + 1);
+        });
+      }
+
       lbClose.addEventListener('click', closeLightbox);
       lightbox.addEventListener('click', function (event) {
         if (event.target === lightbox) closeLightbox();
       });
+
+      lightbox.addEventListener(
+        'touchstart',
+        function (event) {
+          touchStartX = event.changedTouches[0].clientX;
+        },
+        { passive: true }
+      );
+
+      lightbox.addEventListener(
+        'touchend',
+        function (event) {
+          var deltaX = event.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(deltaX) > 45) {
+            renderSlide(activeIndex + (deltaX < 0 ? 1 : -1));
+          }
+        },
+        { passive: true }
+      );
+
+      document.addEventListener('keydown', function (event) {
+        if (lightbox.hidden) return;
+        if (event.key === 'Escape') {
+          closeLightbox();
+          return;
+        }
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          renderSlide(activeIndex - 1);
+          return;
+        }
+        if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          renderSlide(activeIndex + 1);
+        }
+      });
     }
 
-    /* Escape handling for both menu & lightbox */
     document.addEventListener('keydown', function (event) {
-      if (event.key !== 'Escape') return;
-      if (lightbox && !lightbox.hidden) {
-        lightbox.hidden = true;
-        document.body.classList.remove('lightbox-open');
-        return;
+      if (event.key === 'Escape' && (!lightbox || lightbox.hidden)) {
+        closeMenu(true);
       }
-      closeMenu(true);
     });
 
-    /* Sample Reader Controls */
+    /* Sample Reader Controls (Papel / Sépia / Noturno + Font Size) */
     var sampleBook = document.querySelector('.sample-book');
     var readerToolbar = document.querySelector('.reader-toolbar');
     if (sampleBook && readerToolbar) {
@@ -334,8 +390,8 @@
       sampleBook.style.setProperty('--reader-font-size', fontSize.toFixed(2) + 'rem');
 
       function applyReaderTheme(theme) {
-        var isNight = theme === 'night';
-        sampleBook.classList.toggle('is-night', isNight);
+        sampleBook.classList.toggle('is-night', theme === 'night');
+        sampleBook.classList.toggle('is-sepia', theme === 'sepia');
         readerToolbar.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
           btn.setAttribute('aria-pressed', String(btn.dataset.themeToggle === theme));
         });
@@ -346,7 +402,7 @@
         }
       }
 
-      if (savedTheme === 'night' || savedTheme === 'paper') {
+      if (savedTheme === 'night' || savedTheme === 'sepia' || savedTheme === 'paper') {
         applyReaderTheme(savedTheme);
       }
 
@@ -354,7 +410,10 @@
         var fontBtn = event.target.closest('[data-font-action]');
         if (fontBtn) {
           var action = fontBtn.dataset.fontAction;
-          fontSize = action === 'increase' ? Math.min(fontSize + 0.08, 1.45) : Math.max(fontSize - 0.08, 0.9);
+          fontSize =
+            action === 'increase'
+              ? Math.min(fontSize + 0.08, 1.45)
+              : Math.max(fontSize - 0.08, 0.9);
           sampleBook.style.setProperty('--reader-font-size', fontSize.toFixed(2) + 'rem');
           try {
             localStorage.setItem('ezequiel_reader_size', fontSize.toFixed(2));
